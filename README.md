@@ -13,6 +13,8 @@ This is a single-page dashboard of **open industry roles** for a Physics PhD wit
 | **Career Portals** | 65 company careers pages to check regularly. |
 | **Visa, Tips & Closed Roles** | EU Blue Card thresholds (2026), watch-outs (language, export control), roles found to be closed, and contacts for speculative applications. |
 
+**📱 Mobile view:** phones (width ≤ 760px) get an Android-style layout automatically. It has a search bar, quick-filter chips, a bottom-sheet for the full filters (the back button closes it), cards that expand on tap, and a bottom bar for switching sections. On a desktop, click **📱 Mobile view** in the header to see a phone preview. To force a layout, add `?view=mobile` or `?view=desktop` to the URL.
+
 **Fit levels:** *Strong* means a fresh PhD can apply and the skills match directly. *Good* means relevant but with some gap. *Stretch* means the role asks for 2–5+ years of industry experience.
 Auto-found roles have a **dashed border** and were classified by keyword matching, so read each posting before applying.
 

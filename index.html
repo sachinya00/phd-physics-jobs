@@ -2,7 +2,10 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#283593">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
 <title>Open Industry Roles — Physics PhD (2D / vdW Materials) · India &amp; EU</title>
 <style>
 :root{
@@ -97,7 +100,7 @@ th,td{padding:8px 10px;border-bottom:1px solid var(--line);text-align:left;verti
 th{background:#f7f8fb;font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:.4px;position:sticky;top:0}
 tr:hover td{background:#fafbff}
 .empty{background:var(--panel);border-radius:var(--radius);padding:40px;text-align:center;color:var(--muted);box-shadow:var(--shadow)}
-.info{display:grid;grid-template-columns:repeat(auto-fill,minmax(420px,1fr));gap:14px}
+.info{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(420px,100%),1fr));gap:14px}
 .info section{background:var(--panel);border-radius:var(--radius);box-shadow:var(--shadow);padding:16px 18px}
 .info h3{margin:0 0 8px;font-size:15px}
 .info ul{margin:0;padding-left:18px}.info li{margin:4px 0}
@@ -106,10 +109,153 @@ tr:hover td{background:#fafbff}
 footer{color:var(--muted);font-size:12px;margin-top:24px;text-align:center}
 @media (max-width:1100px){.kpis{grid-template-columns:repeat(3,1fr)}.layout{grid-template-columns:1fr}aside{position:static;max-height:none}}
 @media (max-width:600px){.kpis{grid-template-columns:repeat(2,1fr)}.grid{grid-template-columns:1fr}.wrap{padding:12px}}
+
+/* ---------- Desktop: header button + phone preview ---------- */
+header{position:relative}
+header h1{padding-right:170px}
+.hbtn{position:absolute;top:18px;right:24px;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.4);color:#fff;border-radius:999px;padding:8px 16px;font:inherit;font-weight:600;cursor:pointer}
+.hbtn:hover{background:rgba(255,255,255,.26)}
+.phone-wrap{position:fixed;inset:0;background:rgba(12,16,30,.92);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);z-index:100;display:flex;align-items:center;justify-content:center;gap:48px;padding:20px}
+.phone-wrap[hidden]{display:none}
+.phone{width:412px;height:min(880px,calc(100vh - 40px));background:#0d0f14;border-radius:44px;padding:12px;box-shadow:0 24px 70px rgba(0,0,0,.55),inset 0 0 0 2px #2a2e38;position:relative;flex:0 0 auto}
+.phone iframe{width:100%;height:100%;border:0;border-radius:34px;background:#f1f3f8;display:block}
+.phone-cam{position:absolute;top:20px;left:50%;transform:translateX(-50%);width:11px;height:11px;border-radius:50%;background:#000;box-shadow:0 0 0 2px #1d2029;z-index:2}
+.phone-side{color:#fff;max-width:280px}
+.phone-side h3{margin:0 0 8px;font-size:20px}
+.phone-side p{opacity:.85;margin:0 0 16px;line-height:1.5}
+@media (max-width:900px){.phone-side{display:none}}
+
+/* ---------- Mobile (Android-style) view ---------- */
+.mbar,.sheet-foot,.backdrop,.mstats,.ti{display:none}
+body.m{font-size:15px;background:#f1f3f8;padding-bottom:calc(72px + env(safe-area-inset-bottom));-webkit-tap-highlight-color:transparent;overscroll-behavior-y:contain}
+body.m header,body.m .kpis,body.m .quick,body.m .toolbar,body.m footer,body.m aside>h2,body.m #fSearch,body.m #reset{display:none}
+body.m .mbar{display:block;position:sticky;top:0;z-index:30;box-shadow:0 2px 10px rgba(16,24,40,.16)}
+.mbar-blue{background:linear-gradient(135deg,#1a237e,#3949ab);color:#fff;padding:calc(10px + env(safe-area-inset-top)) 12px 12px}
+.mbar-top{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px;padding-left:4px}
+.mtitle b{display:block;font-size:19px;font-weight:600;letter-spacing:.2px}
+.mtitle small{opacity:.82;font-size:12.5px}
+.icon-btn{border:0;background:rgba(255,255,255,.16);color:#fff;width:42px;height:42px;border-radius:50%;font-size:18px;display:grid;place-items:center;cursor:pointer;flex:0 0 auto}
+.msearch{display:flex;gap:8px;align-items:center}
+.sbox{flex:1;display:flex;align-items:center;background:#fff;border-radius:26px;padding:0 6px 0 14px;height:48px;min-width:0}
+.sbox input{border:0;outline:0;font:inherit;font-size:16px;flex:1;background:transparent;color:var(--ink);min-width:0;height:48px;padding:0 8px;-webkit-appearance:none}
+.fbtn{position:relative;height:48px;border:0;border-radius:26px;background:#fff;color:#283593;font:inherit;font-size:15px;font-weight:600;padding:0 16px;display:flex;align-items:center;gap:6px;cursor:pointer;flex:0 0 auto}
+.fbtn i{font-style:normal;background:#e53935;color:#fff;border-radius:999px;font-size:11px;min-width:19px;height:19px;display:none;place-items:center;padding:0 5px}
+.fbtn i.on{display:inline-grid}
+.mchips{display:flex;gap:8px;overflow-x:auto;padding:10px 12px;background:#fff;scrollbar-width:none;scroll-snap-type:x proximity;scroll-padding-inline:12px}
+.mchips::-webkit-scrollbar{display:none}
+.mchip{flex:0 0 auto;height:36px;border-radius:18px;border:1px solid #c5cae9;background:#fff;color:#1a237e;padding:0 14px;font:inherit;font-size:14px;display:inline-flex;align-items:center;gap:5px;white-space:nowrap;cursor:pointer;scroll-snap-align:start}
+.mchip.on{background:#dfe3f6;border-color:#3949ab;font-weight:600}
+.mchip.on::before{content:"✓";font-weight:700}
+.mchip .n{color:#5b6880;font-size:12.5px;font-weight:500}
+.msep{flex:0 0 1px;background:#d5d9e6;margin:6px 2px}
+body.m:not([data-tab="roles"]) .msearch,body.m:not([data-tab="roles"]) .mchips{display:none}
+body.m:not([data-tab="roles"]) .mbar-top{margin-bottom:0}
+body.m .wrap{padding:0 0 12px}
+body.m .panel{padding:0 12px}
+body.m .mstats{display:flex;justify-content:space-between;align-items:center;padding:12px 4px 8px;color:var(--muted);font-size:14px}
+body.m .mstats b{color:var(--ink)}
+.mstats select{width:auto;border:0;-webkit-appearance:none;appearance:none;background:transparent url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%233949ab' stroke-width='2'/%3E%3C/svg%3E") no-repeat right 2px center/11px 7px;font:inherit;font-weight:600;color:var(--brand);padding:8px 20px 8px 8px;text-align:right;cursor:pointer}
+body.m .layout{display:block}
+/* filter bottom sheet */
+body.m aside{position:fixed;left:0;right:0;bottom:0;top:auto;z-index:60;max-height:86vh;max-height:86dvh;border-radius:22px 22px 0 0;padding:0 18px calc(96px + env(safe-area-inset-bottom));transform:translateY(105%);transition:transform .3s cubic-bezier(.2,.8,.2,1);overflow-y:auto;box-shadow:0 -10px 34px rgba(0,0,0,.22);visibility:hidden}
+body.m aside{transition:transform .3s cubic-bezier(.2,.8,.2,1),visibility 0s linear .3s}
+body.sheet-open aside{transform:none;visibility:visible;transition:transform .3s cubic-bezier(.2,.8,.2,1),visibility 0s}
+.sheet-head{display:none}
+body.m .sheet-head{display:flex;position:sticky;top:0;background:#fff;z-index:2;align-items:center;justify-content:space-between;padding:20px 0 12px;margin-bottom:10px;border-bottom:1px solid var(--line)}
+.grab{position:absolute;left:50%;top:8px;transform:translateX(-50%);width:40px;height:4px;border-radius:2px;background:#cfd4e0}
+.sheet-head b{font-size:18px}
+.sheet-head .icon-btn{background:#f1f3f8;color:var(--ink)}
+body.m aside .f{margin-bottom:16px}
+body.m aside .f>label,body.m aside .gl{font-size:13px;margin-bottom:6px}
+body.m aside select{height:48px;font-size:16px;border-radius:12px;padding:0 12px}
+body.m .seg{border-radius:12px}
+body.m .seg button{padding:12px 0;font-size:15px}
+body.m .checks label{padding:9px 0;font-size:15px;gap:10px}
+body.m .checks input{width:20px;height:20px;accent-color:var(--brand)}
+body.m .legend{font-size:13px}
+body.m .sheet-foot{display:flex;gap:10px;position:fixed;left:0;right:0;bottom:0;padding:12px 16px calc(12px + env(safe-area-inset-bottom));background:#fff;border-top:1px solid var(--line);z-index:61;transform:translateY(110%);transition:transform .3s cubic-bezier(.2,.8,.2,1)}
+body.sheet-open .sheet-foot{transform:none}
+.sheet-foot .btn{height:50px;border-radius:25px;font-weight:600;font-size:15px}
+.sheet-foot .btn.primary{flex:1}
+body.m .backdrop{display:block;position:fixed;inset:0;background:rgba(15,20,35,.45);z-index:55;opacity:0;pointer-events:none;transition:opacity .25s}
+body.sheet-open .backdrop{opacity:1;pointer-events:auto}
+body.sheet-open{overflow:hidden}
+/* bottom navigation */
+body.m .tabs{position:fixed;left:0;right:0;bottom:0;z-index:40;margin:0;background:#fff;border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(4,1fr);padding:6px 4px calc(6px + env(safe-area-inset-bottom));box-shadow:0 -2px 12px rgba(16,24,40,.07);gap:0}
+body.m .tab{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;padding:2px 0;border:0;font-size:12.5px;font-weight:500;color:#5b6880;position:relative;min-height:58px}
+body.m .tab .tl{display:none}
+body.m .tab::after{content:attr(data-short)}
+body.m .tab .ti{display:grid;place-items:center;width:60px;height:32px;border-radius:16px;font-size:19px;transition:background .2s}
+body.m .tab.active{color:#1a237e;font-weight:700}
+body.m .tab.active .ti{background:#dfe3f6}
+body.m .tab .cnt{position:absolute;top:0;left:calc(50% + 12px);margin:0;font-size:10px;padding:1px 5px;background:#3949ab;color:#fff}
+/* job cards */
+.mlist{display:flex;flex-direction:column;gap:10px}
+.mc{background:#fff;border-radius:18px;box-shadow:0 1px 3px rgba(16,24,40,.08);border-left:4px solid var(--good);overflow:hidden}
+.mc.Strong{border-left-color:var(--strong)}.mc.Stretch{border-left-color:#f0a030}.mc.auto{border-left-style:dashed}
+.mc-main{padding:12px 14px 4px;cursor:pointer;outline:0}
+.mc-head{display:flex;justify-content:space-between;align-items:flex-start;gap:6px}
+.mc-co{font-weight:700;font-size:15.5px;color:#1b2333;padding-top:2px}
+.mc .star{width:44px;height:44px;margin:-10px -10px -6px 0;font-size:23px;display:grid;place-items:center;flex:0 0 auto}
+.mc-role{font-size:14.5px;color:#2b3752;margin-top:2px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.mc.open .mc-role{display:block}
+.mc-meta{color:var(--muted);font-size:13.5px;margin-top:5px}
+.mc-tags{display:flex;flex-wrap:wrap;gap:5px;margin-top:9px}
+.mc-tags .b{font-size:12px;padding:3px 9px}
+.mc-more{display:none;padding:4px 14px 6px;font-size:14px}
+.mc.open .mc-more{display:block;animation:mcIn .2s ease}
+@keyframes mcIn{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:none}}
+.mc-dates{display:flex;flex-direction:column;gap:4px;font-size:13.5px;color:#3d4a63;background:#f6f7fb;border-radius:12px;padding:10px 12px;margin-top:6px}
+.mc-dates em{font-style:normal;color:var(--muted);font-size:12.5px}
+.mc-more .match{font-size:14px;margin:10px 0 8px}
+.mc-more .note{font-size:13.5px;margin-bottom:8px}
+.mc-more .skills{margin-bottom:6px}
+.mc-src{font-size:12.5px;color:var(--muted);margin-top:8px}
+.mc-src a{font-weight:600}
+.mc-foot{display:flex;align-items:center;gap:6px;padding:6px 10px 10px 14px}
+.mc-when{flex:1;font-size:12.5px;color:var(--muted);display:flex;align-items:center;gap:6px;flex-wrap:wrap;min-width:0}
+.mc-exp{border:0;background:none;color:var(--brand);font:inherit;font-size:13.5px;font-weight:600;padding:12px 8px;cursor:pointer}
+.mc .apply{padding:11px 18px;border-radius:22px;font-size:14px}
+.more{display:block;width:100%;margin:14px 0 4px;height:48px;border-radius:24px;border:1px dashed #c5cae9;background:#fff;color:var(--brand);font:inherit;font-weight:600;cursor:pointer}
+body.m .empty{border-radius:18px;padding:32px 20px}
+body.m .empty .btn{margin-top:14px;height:44px;border-radius:22px;padding:0 20px}
+/* other tabs */
+body.m .panel>p{font-size:14px;margin:14px 4px 8px;line-height:1.5}
+body.m .ptools{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:12px}
+body.m .ptools input{grid-column:1/-1;max-width:none;height:46px;border-radius:23px;padding:0 18px;font-size:16px}
+body.m .ptools select{width:100%;height:44px;border-radius:12px;font-size:14.5px}
+.ulist{display:flex;flex-direction:column;gap:10px}
+.ucard{background:#fff;border-radius:18px;box-shadow:0 1px 3px rgba(16,24,40,.08);padding:13px 14px;display:flex;flex-direction:column;gap:6px}
+.ucard h4{margin:0;font-size:15.5px}
+.ucard .what{font-size:14px;color:#2b3752}
+.ucard .meta{font-size:13.5px;color:#3d4a63}
+.ucard .unote{font-size:13px;color:var(--muted)}
+.ucard .row{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:4px}
+.ucard .apply{padding:10px 18px;border-radius:22px;font-size:14px}
+body.m .info{grid-template-columns:1fr;padding-top:14px}
+body.m .info section{border-radius:18px;padding:16px}
+body.m .info li{font-size:14px;margin:6px 0}
+body.embedded #mDesktop{display:none}
 </style>
 </head>
-<body>
+<body data-tab="roles">
+<!-- Mobile app bar (shown only in mobile view) -->
+<div class="mbar" id="mbar">
+  <div class="mbar-blue">
+    <div class="mbar-top">
+      <div class="mtitle"><b>PhD Physics Jobs</b><small>2D materials · India &amp; EU · updated 30 Dec</small></div>
+      <button class="icon-btn" id="mDesktop" aria-label="Switch to desktop view" title="Desktop view">🖥</button>
+    </div>
+    <div class="msearch">
+      <label class="sbox"><span aria-hidden="true">🔍</span><input type="search" id="mq" placeholder="Role, company or city" enterkeyhint="search" aria-label="Search roles"></label>
+      <button class="fbtn" id="mFilterBtn" aria-label="Open filters">☰ Filters<i id="mFilterCount"></i></button>
+    </div>
+  </div>
+  <div class="mchips" id="mchips" aria-label="Quick filters"></div>
+</div>
+
 <header>
+  <button class="hbtn" id="mobileBtn" title="Preview the Android phone layout">📱 Mobile view</button>
   <h1>Open Industry Roles · Physics PhD (Van der Waals / 2D Materials) · India &amp; EU</h1>
   <p>Roles open as of <b>30 Dec 2026</b>. Hand-checked roles come from company career sites; auto-found roles come from a scrape of LinkedIn, Indeed and Naukri (posted Nov–Dec 2026).</p>
   <div class="profile">
@@ -119,20 +265,29 @@ footer{color:var(--muted);font-size:12px;margin-top:24px;text-align:center}
 
 <div class="wrap">
   <nav class="tabs" role="tablist">
-    <button class="tab active" data-tab="roles" role="tab">Open Roles <span class="cnt" id="tabRoles"></span></button>
-    <button class="tab" data-tab="upcoming" role="tab">Upcoming · Jan–Jun 2027 <span class="cnt" id="tabUpcoming"></span></button>
-    <button class="tab" data-tab="portals" role="tab">Career Portals <span class="cnt" id="tabPortals"></span></button>
-    <button class="tab" data-tab="notes" role="tab">Visa, Tips &amp; Closed Roles</button>
+    <button class="tab active" data-tab="roles" data-short="Roles" role="tab"><span class="ti" aria-hidden="true">💼</span><span class="tl">Open Roles</span> <span class="cnt" id="tabRoles"></span></button>
+    <button class="tab" data-tab="upcoming" data-short="Upcoming" role="tab"><span class="ti" aria-hidden="true">📅</span><span class="tl">Upcoming · Jan–Jun 2027</span> <span class="cnt" id="tabUpcoming"></span></button>
+    <button class="tab" data-tab="portals" data-short="Portals" role="tab"><span class="ti" aria-hidden="true">🔗</span><span class="tl">Career Portals</span> <span class="cnt" id="tabPortals"></span></button>
+    <button class="tab" data-tab="notes" data-short="Tips" role="tab"><span class="ti" aria-hidden="true">💡</span><span class="tl">Visa, Tips &amp; Closed Roles</span></button>
   </nav>
 
   <!-- ROLES -->
   <div class="panel active" id="panel-roles">
     <div class="kpis" id="kpis"></div>
     <div class="quick" id="quick"></div>
+    <div class="mstats"><span id="mstatText"></span>
+      <select id="msort" aria-label="Sort roles">
+        <option value="relevance">Best match</option>
+        <option value="posted">Newest</option>
+        <option value="fit">Best fit</option>
+        <option value="deadline">Deadline</option>
+        <option value="company">A–Z</option>
+      </select></div>
     <div class="layout">
-      <aside>
+      <aside id="filters" aria-label="Filters">
+        <div class="sheet-head"><span class="grab" aria-hidden="true"></span><b>Filters</b><button class="icon-btn" id="sheetClose" aria-label="Close filters">✕</button></div>
         <h2>Filters</h2>
-        <div class="f"><label for="q">Search</label><input type="search" id="q" placeholder="Company, role, skill, city…"></div>
+        <div class="f" id="fSearch"><label for="q">Search</label><input type="search" id="q" placeholder="Company, role, skill, city…"></div>
         <div class="f"><span class="gl">Region</span><div class="seg" id="region"><button data-v="All" class="on">All</button><button data-v="India">India</button><button data-v="EU">EU</button></div></div>
         <div class="f"><label for="country">Country</label><select id="country"></select></div>
         <div class="f"><label for="city">City</label><select id="city"></select></div>
@@ -274,7 +429,31 @@ footer{color:var(--muted);font-size:12px;margin-top:24px;text-align:center}
   <footer>Compiled 30 Dec 2026 from employer career sites, job boards and web search. Postings change daily, so always confirm on the employer's site before applying. The shortlist (★) is saved in this browser.</footer>
 </div>
 
+<!-- Mobile filter sheet footer + backdrop -->
+<div class="backdrop" id="backdrop"></div>
+<div class="sheet-foot"><button class="btn" id="mReset">Reset</button><button class="btn primary" id="sheetApply">Show results</button></div>
+
+<!-- Desktop: phone preview -->
+<div class="phone-wrap" id="phone" hidden>
+  <div class="phone-side">
+    <h3>📱 Mobile view</h3>
+    <p>This is how the dashboard looks on an Android phone. On a real phone it switches to this layout automatically.</p>
+    <p>Tap a card to expand it. Use <b>Filters</b> for the full filter sheet, the chips for quick filters, and the bottom bar to switch sections.</p>
+    <button class="btn" id="phoneClose">✕ Close preview</button>
+  </div>
+  <div class="phone"><span class="phone-cam" aria-hidden="true"></span><iframe id="phoneFrame" title="Mobile preview"></iframe></div>
+</div>
+
 <script>
+/* ---------- View mode (desktop / mobile) ---------- */
+const VIEW_PARAM = new URLSearchParams(location.search).get("view");
+const MQ = window.matchMedia("(max-width: 760px)");
+let VIEW_PREF = null; try { VIEW_PREF = localStorage.getItem("phdjobs.view"); } catch(e) {}
+const wantMobile = () => VIEW_PARAM === "mobile" || (VIEW_PARAM !== "desktop" && VIEW_PREF !== "desktop" && MQ.matches);
+const isM = () => document.body.classList.contains("m");
+document.body.classList.toggle("m", wantMobile());
+document.body.classList.toggle("embedded", window.self !== window.top);
+
 /* ---------- Lookups ---------- */
 const DOM = {FAB:"Semiconductor Fab / OSAT", EQ:"Semiconductor Equipment & Metrology", QT:"Quantum Technology", INS:"Cryogenics & Scientific Instruments", G2D:"2D Materials & Graphene", RTO:"Applied R&D Institute", CRD:"Corporate R&D / Energy & Materials", OTH:"Other Industry / Tech"};
 const SK  = {X:"XRD / X-ray", LT:"Low-T & Cryogenics", EC:"Electrical Characterization", MG:"Magnetism / Magnetometry", LC:"Lithography & Cleanroom", TF:"Thin Films & Materials", DP:"Data & Python", "2D":"2D Materials"};
@@ -521,11 +700,12 @@ function match(j){
   return true;
 }
 
+const dlKey = j => !j.d ? 9e15 : daysLeft(j.d) < 0 ? 9.5e15 + Date.parse(j.d) / 1e3 : Date.parse(j.d);
 const SORT = {
   relevance:(a,b) => ((a.src==="B") - (b.src==="B")) || FIT[a.fit] - FIT[b.fit] || (b._score - a._score) || pVal(b.p) - pVal(a.p),
   posted:(a,b) => pVal(b.p) - pVal(a.p) || FIT[a.fit] - FIT[b.fit],
   fit:(a,b) => FIT[a.fit] - FIT[b.fit] || pVal(b.p) - pVal(a.p),
-  deadline:(a,b) => (a.d ? Date.parse(a.d) : 9e15) - (b.d ? Date.parse(b.d) : 9e15) || pVal(b.p) - pVal(a.p),
+  deadline:(a,b) => dlKey(a) - dlKey(b) || pVal(b.p) - pVal(a.p),   // soonest first; passed deadlines after undated
   company:(a,b) => a.co.localeCompare(b.co) || a.role.localeCompare(b.role)
 };
 
@@ -591,10 +771,95 @@ function quick(){
     `<button class="qchip${S.dom===k?" on":""}" data-dom="${k}">${esc(DOM[k])}<b>${dc[k]}</b></button>`).join("");
 }
 
+/* ---------- Mobile rendering ---------- */
+const DSHORT = {FAB:"Fabs & OSAT", EQ:"Equipment", QT:"Quantum", INS:"Instruments", G2D:"2D / Graphene", RTO:"R&D institutes", CRD:"Corporate R&D", OTH:"Other"};
+const MPAGE = 20;
+let mList = [], mShown = 0;
+const io = ("IntersectionObserver" in window) ? new IntersectionObserver(es => es.forEach(en => { if (en.isIntersecting) mAppend(); }), {rootMargin: "700px 0px"}) : null;
+
+function mDeadline(j){
+  if (!j.d) return "";
+  const n = daysLeft(j.d);
+  if (n < 0) return `<span class="dl past">closed ${fmt(j.d)}</span>`;
+  if (n <= 14) return `<span class="dl">⏳ ${n === 0 ? "closes today" : n + "d left"}</span>`;
+  return `<span class="dl ok">⏳ ${n}d left</span>`;
+}
+function mcard(j){
+  const on = shortlist.has(j.id);
+  const lang = j.lang === "English" ? "" : `<span class="b lang-local">${esc(j.lang === "Unclear" ? "Language?" : j.lang)}</span>`;
+  return `<article class="mc ${j.fit}${j.src==="B"?" auto":""}">
+    <div class="mc-main" role="button" tabindex="0" aria-expanded="false">
+      <div class="mc-head"><span class="mc-co">${esc(j.co)}</span><button class="star${on?" on":""}" data-id="${esc(j.id)}" aria-label="Save to shortlist">${on?"★":"☆"}</button></div>
+      <div class="mc-role">${esc(j.role)}</div>
+      <div class="mc-meta">${FLAG[j.cty]||""} ${esc(j.city)}, ${esc(j.cty)}</div>
+      <div class="mc-tags"><span class="b fit-${j.fit}">${j.fit} fit</span><span class="b dom">${esc(DSHORT[j.dom]||DOM[j.dom])}</span>${lang}${j.src==="B"?`<span class="b src-B">Auto-found</span>`:""}</div>
+    </div>
+    <div class="mc-more">
+      <div class="mc-dates"><span>📅 Posted: ${postedHTML(j)}</span><span>⏳ Deadline: ${deadlineHTML(j)}</span></div>
+      <p class="match"><b>Why it fits:</b> ${esc(j.m)}</p>
+      ${j.n ? `<p class="note">⚠ ${esc(j.n)}</p>` : ""}
+      <div class="skills">${j.sk.map(s => `<span class="sk">${esc(SK[s])}</span>`).join("")}</div>
+      <div class="mc-src">Checked on: ${esc(srcLabel(j))} · ${esc(j.lang === "English" ? "English OK" : j.lang + " needed")}${j.alt ? ` · <a href="${esc(j.alt)}" target="_blank" rel="noopener">Alt. link</a>` : ""}</div>
+    </div>
+    <div class="mc-foot">
+      <span class="mc-when">${j.p ? "Posted " + fmt(j.p).replace(/ 2026$/, "") : "Date n/a"} ${mDeadline(j)}</span>
+      <button class="mc-exp" type="button">Details ▾</button>
+      <a class="apply" href="${esc(j.url)}" target="_blank" rel="noopener">Apply ↗</a>
+    </div>
+  </article>`;
+}
+function mAppend(){
+  const box = $("#mlist"), more = $("#msentinel");
+  if (!box || mShown >= mList.length) return;
+  const next = mList.slice(mShown, mShown + MPAGE);
+  box.insertAdjacentHTML("beforeend", next.map(mcard).join(""));
+  mShown += next.length;
+  const left = mList.length - mShown;
+  more.style.display = left > 0 ? "block" : "none";
+  more.textContent = `Show more (${left} left)`;
+}
+function activeFilterCount(){
+  return [S.region!=="All", S.country!=="All", S.city!=="All", S.dom!=="All", S.skill!=="All", S.fits.size<3, S.srcs.size<4, S.posted!=="any", S.lang!=="any", S.slOnly].filter(Boolean).length;
+}
+function renderMChips(){
+  const box = $("#mchips"), sl = box.scrollLeft;
+  const fitOnly = S.fits.size === 1 ? [...S.fits][0] : null;
+  const dc = countBy(JOBS.filter(j => S.region === "All" || j.region === S.region), "dom");
+  const chip = (attrs, label, on) => `<button class="mchip${on?" on":""}" ${attrs}>${label}</button>`;
+  box.innerHTML = [
+    chip('data-k="region" data-v="All"', "🌍 All", S.region === "All" && S.country === "All" && S.city === "All"),
+    chip('data-k="region" data-v="India"', "🇮🇳 India", S.region === "India"),
+    chip('data-k="region" data-v="EU"', "🇪🇺 EU", S.region === "EU"),
+    '<span class="msep"></span>',
+    ...["Strong","Good","Stretch"].map(f => chip(`data-k="fit" data-v="${f}"`, f === "Strong" ? "Strong fit" : f, fitOnly === f)),
+    chip('data-k="saved"', `★ Saved${shortlist.size ? ` <span class="n">${shortlist.size}</span>` : ""}`, S.slOnly),
+    '<span class="msep"></span>',
+    ...Object.keys(DOM).filter(k => dc[k]).map(k => chip(`data-k="dom" data-v="${k}"`, `${esc(DSHORT[k])} <span class="n">${dc[k]}</span>`, S.dom === k))
+  ].join("");
+  box.scrollLeft = sl;
+}
+function renderMobile(list){
+  renderMChips();
+  const strong = list.filter(j => j.fit === "Strong").length;
+  $("#mstatText").innerHTML = `<b>${list.length}</b> role${list.length===1?"":"s"} · ${strong} strong fit`;
+  const n = activeFilterCount(), badge = $("#mFilterCount");
+  badge.textContent = n; badge.classList.toggle("on", n > 0);
+  $("#sheetApply").textContent = `Show ${list.length} role${list.length===1?"":"s"}`;
+  if (!list.length) {
+    $("#results").innerHTML = `<div class="empty">No roles match these filters.<br><button class="btn primary" id="mEmptyReset">Clear filters</button></div>`;
+    return;
+  }
+  $("#results").innerHTML = `<div class="mlist" id="mlist"></div><button class="more" id="msentinel" type="button"></button>`;
+  mList = list; mShown = 0; mAppend();
+  if (io) { io.disconnect(); io.observe($("#msentinel")); }
+}
+
 function render(){
   const list = JOBS.filter(match).sort(SORT[S.sort]);
-  kpis(list); quick();
+  window.__filtered = list;
   $("#tabRoles").textContent = JOBS.length;
+  if (isM()) { renderMobile(list); return; }
+  kpis(list); quick();
   $("#count").textContent = `Showing ${list.length} of ${JOBS.length} open roles`;
   $("#results").innerHTML = !list.length
     ? `<div class="empty">No roles match these filters. Try <b>Reset filters</b>.</div>`
@@ -603,7 +868,7 @@ function render(){
 }
 
 function syncUI(){
-  $("#q").value = S.q;
+  $("#q").value = S.q; $("#mq").value = S.q; $("#msort").value = S.sort;
   $$("#region button").forEach(b => b.classList.toggle("on", b.dataset.v === S.region));
   $$("#view button").forEach(b => b.classList.toggle("on", b.dataset.v === S.view));
   $$("#fits input").forEach(i => i.checked = S.fits.has(i.value));
@@ -613,7 +878,10 @@ function syncUI(){
 }
 
 /* ---------- Events ---------- */
-$("#q").addEventListener("input", e => { S.q = e.target.value.trim(); render(); });
+$("#q").addEventListener("input", e => { S.q = e.target.value.trim(); $("#mq").value = e.target.value; render(); });
+$("#mq").addEventListener("input", e => { S.q = e.target.value.trim(); $("#q").value = e.target.value; render(); });
+$("#mq").addEventListener("keydown", e => { if (e.key === "Enter") e.target.blur(); });
+$("#msort").addEventListener("change", e => { S.sort = e.target.value; $("#sort").value = S.sort; render(); window.scrollTo({top: 0}); });
 $("#region").addEventListener("click", e => { if (!e.target.dataset.v) return; S.region = e.target.dataset.v; syncUI(); render(); });
 $("#country").addEventListener("change", e => { S.country = e.target.value; S.city = "All"; refreshSelects(); render(); });
 $("#city").addEventListener("change", e => { S.city = e.target.value; render(); });
@@ -626,12 +894,74 @@ $("#slOnly").addEventListener("change", e => { S.slOnly = e.target.checked; rend
 $("#fits").addEventListener("change", () => { S.fits = new Set($$("#fits input:checked").map(i => i.value)); render(); });
 $("#srcs").addEventListener("change", () => { S.srcs = new Set($$("#srcs input:checked").map(i => i.value)); render(); });
 $("#view").addEventListener("click", e => { if (!e.target.dataset.v) return; S.view = e.target.dataset.v; syncUI(); render(); });
-$("#reset").addEventListener("click", () => { const v = S.view; S = DEFAULT(); S.view = v; syncUI(); render(); });
+const resetFilters = () => { const v = S.view; S = DEFAULT(); S.view = v; syncUI(); render(); };
+$("#reset").addEventListener("click", resetFilters);
 $("#quick").addEventListener("click", e => { const b = e.target.closest(".qchip"); if (!b) return; S.dom = S.dom === b.dataset.dom ? "All" : b.dataset.dom; $("#domain").value = S.dom; render(); });
 $("#results").addEventListener("click", e => {
-  const b = e.target.closest(".star"); if (!b) return;
-  const id = b.dataset.id; shortlist.has(id) ? shortlist.delete(id) : shortlist.add(id); saveSL(); render();
+  const b = e.target.closest(".star");
+  if (b) {
+    const id = b.dataset.id; shortlist.has(id) ? shortlist.delete(id) : shortlist.add(id); saveSL();
+    if (isM() && !S.slOnly) { const on = shortlist.has(id); b.classList.toggle("on", on); b.textContent = on ? "★" : "☆"; renderMChips(); }
+    else render();
+    return;
+  }
+  if (e.target.closest("#msentinel")) { mAppend(); return; }
+  if (e.target.closest("#mEmptyReset")) { resetFilters(); return; }
+  if (e.target.closest("a")) return;
+  const t = e.target.closest(".mc-main, .mc-exp");
+  if (t) {
+    const c = t.closest(".mc"), open = c.classList.toggle("open");
+    c.querySelector(".mc-main").setAttribute("aria-expanded", open);
+    c.querySelector(".mc-exp").textContent = open ? "Less ▴" : "Details ▾";
+  }
 });
+$("#results").addEventListener("keydown", e => { if ((e.key === "Enter" || e.key === " ") && e.target.classList.contains("mc-main")) { e.preventDefault(); e.target.click(); } });
+
+/* ---------- Mobile: chips, filter sheet, view switching ---------- */
+$("#mchips").addEventListener("click", e => {
+  const c = e.target.closest(".mchip"); if (!c) return;
+  const k = c.dataset.k, v = c.dataset.v;
+  if (k === "region") { S.region = v; S.country = "All"; S.city = "All"; }   // region chips also clear country/city
+  if (k === "fit") S.fits = (S.fits.size === 1 && S.fits.has(v)) ? new Set(["Strong","Good","Stretch"]) : new Set([v]);
+  if (k === "saved") S.slOnly = !S.slOnly;
+  if (k === "dom") S.dom = S.dom === v ? "All" : v;
+  syncUI(); render(); window.scrollTo({top: 0});
+});
+const sheetOpen = () => document.body.classList.contains("sheet-open");
+function openSheet(){ if (sheetOpen()) return; document.body.classList.add("sheet-open"); try { history.pushState({sheet: 1}, ""); } catch(e) {} }
+function closeSheet(fromPop){
+  if (!sheetOpen()) return;
+  document.body.classList.remove("sheet-open");
+  if (!fromPop && history.state && history.state.sheet) { try { history.back(); } catch(e) {} }
+}
+window.addEventListener("popstate", () => closeSheet(true));   // Android back button closes the sheet
+$("#mFilterBtn").addEventListener("click", openSheet);
+$("#sheetClose").addEventListener("click", () => closeSheet());
+$("#backdrop").addEventListener("click", () => closeSheet());
+$("#sheetApply").addEventListener("click", () => { closeSheet(); window.scrollTo({top: 0}); });
+$("#mReset").addEventListener("click", resetFilters);
+const baseURL = () => location.href.split("#")[0].split("?")[0];
+$("#mDesktop").addEventListener("click", () => { try { localStorage.setItem("phdjobs.view", "desktop"); } catch(e) {} location.href = baseURL() + "?view=desktop"; });
+$("#mobileBtn").addEventListener("click", () => {
+  if (MQ.matches) { try { localStorage.removeItem("phdjobs.view"); } catch(e) {} location.href = baseURL() + "?view=mobile"; return; }
+  $("#phoneFrame").src = baseURL() + "?view=mobile";
+  $("#phone").hidden = false;
+});
+const closePhone = () => { $("#phone").hidden = true; $("#phoneFrame").src = "about:blank"; };
+$("#phoneClose").addEventListener("click", closePhone);
+$("#phone").addEventListener("click", e => { if (e.target.id === "phone") closePhone(); });
+document.addEventListener("keydown", e => {
+  if (e.key !== "Escape") return;
+  if (sheetOpen()) { closeSheet(); return; }
+  closePhone();
+  if (document.body.classList.contains("embedded")) { try { parent.document.getElementById("phoneClose").click(); } catch(_) {} }   // Esc inside the preview closes it
+});
+const onModeChange = () => {
+  const m = wantMobile();
+  if (m === isM()) return;
+  document.body.classList.toggle("m", m); closeSheet(); render(); renderUpcoming(); renderPortals();
+};
+MQ.addEventListener ? MQ.addEventListener("change", onModeChange) : MQ.addListener(onModeChange);
 $("#csv").addEventListener("click", () => {
   const cols = ["Company","Role","City","Country","Region","Domain","Fit","Posted","Posted note","Deadline","Deadline note","Skills","Why it fits","Caveats","Language","Checked on","URL","Alt URL","Shortlisted"];
   const q = v => `"${String(v ?? "").replace(/"/g,'""')}"`;
@@ -642,6 +972,8 @@ $("#csv").addEventListener("click", () => {
 $$(".tab").forEach(t => t.addEventListener("click", () => {
   $$(".tab").forEach(x => x.classList.toggle("active", x === t));
   $$(".panel").forEach(p => p.classList.toggle("active", p.id === "panel-" + t.dataset.tab));
+  document.body.dataset.tab = t.dataset.tab;
+  if (isM()) window.scrollTo({top: 0});
 }));
 
 /* ---------- Upcoming tab (Jan–Jun 2027) ----------
@@ -684,6 +1016,18 @@ function renderUpcoming(){
     .sort((a,b) => a.key.localeCompare(b.key));
   $("#tabUpcoming").textContent = UPCOMING.length;
   const tcol = {"Recruitment notification":"fit-Stretch","Hiring ramp":"dom","Programme / route":"fit-Good","Career fair / event":"fit-Strong"};
+  if (isM()) {
+    $("#uresults").innerHTML = !list.length ? `<div class="empty">Nothing matches.</div>` : `<div class="ulist">${list.map(u => `<article class="ucard">
+      <div class="badges"><span class="b ${tcol[u.type]}">${esc(u.type)}</span><span class="b ${u.ver==="Verified"?"src-E":"src-J"}">${u.ver}</span></div>
+      <h4>${esc(u.org)}</h4>
+      <div class="what">${esc(u.what)}</div>
+      <div class="meta">📍 ${esc(u.loc)}</div>
+      <div class="meta">📅 ${esc(u.dates)}</div>
+      <div class="unote">${esc(u.note)}</div>
+      <div class="row"><span class="unote">${esc(u.region)}</span><a class="apply" href="${esc(u.url)}" target="_blank" rel="noopener">Open ↗</a></div>
+    </article>`).join("")}</div>`;
+    return;
+  }
   $("#uresults").innerHTML = !list.length ? `<div class="empty">Nothing matches.</div>` :
     `<table><thead><tr><th>Type</th><th>Organisation</th><th>Opportunity</th><th>Location</th><th>Key dates</th><th>Note</th><th>Checked</th><th>Link</th></tr></thead><tbody>${
     list.map(u => `<tr><td><span class="b ${tcol[u.type]}">${esc(u.type)}</span></td><td><b>${esc(u.org)}</b></td><td>${esc(u.what)}</td><td>${esc(u.loc)}<div style="color:var(--muted);font-size:12px">${esc(u.region)}</div></td><td>${esc(u.dates)}</td><td style="font-size:12.5px">${esc(u.note)}</td><td><span class="b ${u.ver==="Verified"?"src-E":"src-J"}">${u.ver}</span></td><td><a class="apply" href="${esc(u.url)}" target="_blank" rel="noopener">Open →</a></td></tr>`).join("")
@@ -700,6 +1044,15 @@ function renderPortals(){
   const list = PORTALS.filter(p => (r === "All" || p.region === r) && (d === "All" || p.dom === d) && (!q || (p.co + " " + p.note + " " + p.cty).toLowerCase().includes(q)))
     .sort((a,b) => a.region.localeCompare(b.region) || a.dom.localeCompare(b.dom) || a.co.localeCompare(b.co));
   $("#tabPortals").textContent = PORTALS.length;
+  if (isM()) {
+    $("#presults").innerHTML = !list.length ? `<div class="empty">Nothing matches.</div>` : `<div class="ulist">${list.map(p => `<article class="ucard">
+      <div class="row" style="margin:0"><h4>${esc(p.co)}</h4><span class="unote">${FLAG[p.cty]||""} ${esc(p.cty)}</span></div>
+      <div class="badges"><span class="b dom">${esc(DSHORT[p.dom]||DOM[p.dom])}</span></div>
+      <div class="unote">${esc(p.note)}</div>
+      <div class="row"><span></span><a class="apply" href="${esc(p.url)}" target="_blank" rel="noopener">Open portal ↗</a></div>
+    </article>`).join("")}</div>`;
+    return;
+  }
   $("#presults").innerHTML = `<table><thead><tr><th>Company</th><th>Region</th><th>Country</th><th>Domain</th><th>Note</th><th>Portal</th></tr></thead><tbody>${
     list.map(p => `<tr><td><b>${esc(p.co)}</b></td><td>${p.region}</td><td>${FLAG[p.cty]||""} ${esc(p.cty)}</td><td>${esc(DOM[p.dom])}</td><td>${esc(p.note)}</td><td><a class="apply" href="${esc(p.url)}" target="_blank" rel="noopener">Open →</a></td></tr>`).join("")
   }</tbody></table>`;
